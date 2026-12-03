@@ -4,6 +4,7 @@ import { AboutComponent } from './about/about.component';
 import { TasksComponent } from './tasks/tasks.component';
 import { UsersComponent } from './users/users.component';
 import { NotFoundComponent } from './not-found/not-found.component';
+import { TasksDetailComponent } from './tasks-detail/tasks-detail.component';
 
 export const routes: Routes = [
     {
@@ -22,6 +23,14 @@ export const routes: Routes = [
     {
         path: 'tasks',
         component: TasksComponent
+    },
+    {
+        path: 'tasks/:id',
+        component:TasksDetailComponent
+    },
+    {
+        path: 'users',
+        component: UsersComponent
     },
     {
         path: 'users',

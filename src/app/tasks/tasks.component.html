@@ -1,1 +1,16 @@
-<p>tasks works!</p>
+<main class="tasks-page">
+  <h2>My Tasks</h2>
+
+  <section class="tasks-list">
+    @for (task of tasks; track task.id) {
+      <article class="task-card">
+        <h3>{{ task.title }}</h3>
+        <p>Status: {{ task.status }}</p>
+
+        <button [routerLink]="['/tasks', task.id]">
+          View Details
+        </button>
+      </article>
+    }
+  </section>
+</main>
