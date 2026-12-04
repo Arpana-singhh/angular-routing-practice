@@ -1,6 +1,13 @@
 <main class="tasks-page">
   <h2>My Tasks</h2>
 
+  <label for="status-filter">Filter by status:</label>
+    <select id="status-filter" [(ngModel)]="selectedStatus">
+      <option value="All">All</option>
+      <option value="Pending">Pending</option>
+      <option value="Completed">Completed</option>
+    </select>
+
   <section class="tasks-list">
     @for (task of tasks; track task.id) {
       <article class="task-card">
