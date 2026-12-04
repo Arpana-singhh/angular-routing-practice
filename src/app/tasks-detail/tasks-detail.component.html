@@ -1,1 +1,11 @@
-<p>tasks-detail works!</p>
+@if(task){
+    <h2>{{ task.title }}</h2>
+    <span>Status: {{ task.status }}</span>
+}@else{
+    <span>Task not found</span>
+}
+
+<button [routerLink]="['/tasks']">Back to Tasks</button>
+@if (hasNextTask) {
+  <button (click)="nextTask()">Next Task</button>
+}
