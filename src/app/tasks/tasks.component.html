@@ -23,6 +23,17 @@
         <option [value]="status">{{ status }}</option>
       }
     </select>
+
+    <label for="sort-order">Sort by title:</label>
+    <select
+      id="sort-order"
+      name="sort"
+      [(ngModel)]="sortOrder"
+      (ngModelChange)="setSortOrder($event)"
+    >
+      <option value="Ascending">Ascending</option>
+      <option value="Descending">Descending</option>
+    </select>
   </div>
 
   <section class="tasks-list">

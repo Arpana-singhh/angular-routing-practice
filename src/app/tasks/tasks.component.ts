@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 type TaskStatusFilter = 'All' | 'Pending' | 'Completed';
+type TaskSortOrder = 'Ascending' | 'Descending';
 
 @Component({
   selector: 'app-tasks',
@@ -15,6 +16,7 @@ export class TasksComponent {
   readonly statusFilters: TaskStatusFilter[] = ['All', 'Pending', 'Completed'];
   selectedStatus: TaskStatusFilter = 'All';
   searchTerm = '';
+  sortOrder: TaskSortOrder = 'Ascending';
 
   constructor(
     private route: ActivatedRoute,
@@ -24,6 +26,7 @@ export class TasksComponent {
       const status = params.get('status');
       this.selectedStatus = this.isTaskStatusFilter(status) ? status : 'All';
       this.searchTerm = params.get('search') ?? '';
+      this.sortOrder = params.get('sort') === 'Descending' ? 'Descending' : 'Ascending';
     });
   }
 
@@ -34,6 +37,9 @@ export class TasksComponent {
       const matchesStatus = this.selectedStatus === 'All' || task.status === this.selectedStatus;
       const matchesSearch = task.title.toLocaleLowerCase().includes(search);
       return matchesStatus && matchesSearch;
+    }).sort((first, second) => {
+      const comparison = first.title.localeCompare(second.title);
+      return this.sortOrder === 'Ascending' ? comparison : -comparison;
     });
   }
 
@@ -46,6 +52,11 @@ export class TasksComponent {
     });
   }
 
+// Updates the search term and synchronizes it with the URL query parameter.
+// - relativeTo: Navigates relative to the current route.
+// - queryParams: Sets the search parameter; removes it if the search value is empty.
+// - queryParamsHandling: 'merge' preserves existing query parameters.
+// - replaceUrl: Replaces the current browser history entry instead of creating a new one.
   setSearch(search: string): void {
     this.searchTerm = search;
     this.router.navigate([], {
@@ -53,6 +64,15 @@ export class TasksComponent {
       queryParams: { search: search || null },
       queryParamsHandling: 'merge',
       replaceUrl: true
+    });
+  }
+
+  setSortOrder(order: TaskSortOrder): void {
+    this.sortOrder = order;
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { sort: order === 'Ascending' ? null : order },
+      queryParamsHandling: 'merge'
     });
   }
 
