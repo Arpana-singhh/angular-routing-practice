@@ -2,6 +2,16 @@
   <h2>My Tasks</h2>
 
   <div class="task-filter">
+    <label for="task-search">Search tasks:</label>
+    <input
+      id="task-search"
+      name="search"
+      type="search"
+      placeholder="Search by title"
+      [ngModel]="searchTerm"
+      (ngModelChange)="setSearch($event)"
+    />
+
     <label for="status-filter">Filter by status:</label>
     <select
       id="status-filter"
