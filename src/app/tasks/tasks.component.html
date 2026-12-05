@@ -1,15 +1,22 @@
 <main class="tasks-page">
   <h2>My Tasks</h2>
 
-  <label for="status-filter">Filter by status:</label>
-    <select id="status-filter" [(ngModel)]="selectedStatus">
-      <option value="All">All</option>
-      <option value="Pending">Pending</option>
-      <option value="Completed">Completed</option>
+  <div class="task-filter">
+    <label for="status-filter">Filter by status:</label>
+    <select
+      id="status-filter"
+      name="status"
+      [(ngModel)]="selectedStatus"
+      (ngModelChange)="setStatus($event)"
+    >
+      @for (status of statusFilters; track status) {
+        <option [value]="status">{{ status }}</option>
+      }
     </select>
+  </div>
 
   <section class="tasks-list">
-    @for (task of tasks; track task.id) {
+    @for (task of filteredTasks; track task.id) {
       <article class="task-card">
         <h3>{{ task.title }}</h3>
         <p>Status: {{ task.status }}</p>
@@ -18,6 +25,9 @@
           View Details
         </button>
       </article>
+    }
+    @empty {
+      <p class="empty-state">No {{ selectedStatus.toLowerCase() }} tasks found.</p>
     }
   </section>
 </main>
