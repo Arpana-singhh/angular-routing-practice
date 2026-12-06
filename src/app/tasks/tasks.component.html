@@ -37,7 +37,7 @@
   </div>
 
   <section class="tasks-list">
-    @for (task of filteredTasks; track task.id) {
+    @for (task of paginatedTasks; track task.id) {
       <article class="task-card">
         <h3>{{ task.title }}</h3>
         <p>Status: {{ task.status }}</p>
@@ -48,7 +48,25 @@
       </article>
     }
     @empty {
-      <p class="empty-state">No {{ selectedStatus.toLowerCase() }} tasks found.</p>
+      <p class="empty-state">No tasks match the selected filters.</p>
     }
   </section>
+
+  @if (filteredTasks.length > 0) {
+    <nav class="pagination" aria-label="Task pages">
+      <span>Page {{ currentPage }} of {{ totalPages }}</span>
+      <div class="page-buttons">
+        @for (page of pageNumbers; track page) {
+          <button
+            type="button"
+            [class.active]="currentPage === page"
+            [attr.aria-current]="currentPage === page ? 'page' : null"
+            (click)="setPage(page)"
+          >
+            {{ page }}
+          </button>
+        }
+      </div>
+    </nav>
+  }
 </main>

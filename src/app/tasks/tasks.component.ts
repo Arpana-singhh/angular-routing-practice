@@ -17,6 +17,8 @@ export class TasksComponent {
   selectedStatus: TaskStatusFilter = 'All';
   searchTerm = '';
   sortOrder: TaskSortOrder = 'Ascending';
+  currentPage = 1;
+  readonly pageSize = 2;
 
   constructor(
     private route: ActivatedRoute,
@@ -27,6 +29,10 @@ export class TasksComponent {
       this.selectedStatus = this.isTaskStatusFilter(status) ? status : 'All';
       this.searchTerm = params.get('search') ?? '';
       this.sortOrder = params.get('sort') === 'Descending' ? 'Descending' : 'Ascending';
+      const page = Number(params.get('page'));
+      this.currentPage = Number.isInteger(page) && page > 0
+        ? Math.min(page, this.totalPages)
+        : 1;
     });
   }
 
@@ -43,11 +49,24 @@ export class TasksComponent {
     });
   }
 
+  get totalPages(): number {
+    return Math.max(1, Math.ceil(this.filteredTasks.length / this.pageSize));
+  }
+
+  get pageNumbers(): number[] {
+    return Array.from({ length: this.totalPages }, (_, index) => index + 1);
+  }
+
+  get paginatedTasks() {
+    const start = (this.currentPage - 1) * this.pageSize;
+    return this.filteredTasks.slice(start, start + this.pageSize);
+  }
+
   setStatus(status: TaskStatusFilter): void {
     this.selectedStatus = status;
     this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: { status: status === 'All' ? null : status },
+      queryParams: { status: status === 'All' ? null : status, page: null },
       queryParamsHandling: 'merge'
     });
   }
@@ -61,7 +80,7 @@ export class TasksComponent {
     this.searchTerm = search;
     this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: { search: search || null },
+      queryParams: { search: search || null, page: null },
       queryParamsHandling: 'merge',
       replaceUrl: true
     });
@@ -71,7 +90,20 @@ export class TasksComponent {
     this.sortOrder = order;
     this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: { sort: order === 'Ascending' ? null : order },
+      queryParams: { sort: order === 'Ascending' ? null : order, page: null },
+      queryParamsHandling: 'merge'
+    });
+  }
+
+  setPage(page: number): void {
+    if (page < 1 || page > this.totalPages || page === this.currentPage) {
+      return;
+    }
+
+    this.currentPage = page;
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { page: page === 1 ? null : page },
       queryParamsHandling: 'merge'
     });
   }

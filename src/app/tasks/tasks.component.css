@@ -101,6 +101,40 @@ p {
   text-align: center;
 }
 
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.page-buttons {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.page-buttons button {
+  min-width: 2.5rem;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #2563eb;
+  padding: 0.5rem 0.7rem;
+}
+
+.page-buttons button:hover,
+.page-buttons button.active {
+  background: #2563eb;
+  color: #fff;
+}
+
+.page-buttons button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
 button {
   border: 0;
   border-radius: 0.45rem;
