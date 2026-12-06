@@ -1,0 +1,11 @@
+@if (title) {
+  <section class="page-heading" aria-labelledby="page-title">
+    @if (breadcrumb) {
+      <nav class="breadcrumb" aria-label="Breadcrumb">{{ breadcrumb }}</nav>
+    }
+    <h1 id="page-title">{{ title }}</h1>
+    @if (description) {
+      <p>{{ description }}</p>
+    }
+  </section>
+}

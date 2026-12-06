@@ -4,12 +4,6 @@
   padding: 2rem clamp(1rem, 4vw, 2.5rem);
 }
 
-h2 {
-  margin: 0 0 1.5rem;
-  color: #1f2937;
-  font-size: clamp(1.6rem, 3vw, 2rem);
-}
-
 .task-filter {
   display: flex;
   align-items: center;

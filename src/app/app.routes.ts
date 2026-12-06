@@ -14,31 +14,37 @@ export const routes: Routes = [
     },
     {
         path: 'home',
-        component: HomeComponent
+        component: HomeComponent,
+        data: { title: 'Home', description: 'Welcome to the task routing practice app.', breadcrumb: 'Home' }
     },
     {
         path: 'about',
-        component: AboutComponent
+        component: AboutComponent,
+        data: { title: 'About', description: 'Learn more about this application.', breadcrumb: 'About' }
     },
     {
         path: 'tasks',
-        component: TasksComponent
+        component: TasksComponent,
+        data: {
+            title: 'My Tasks',
+            description: 'Browse, search, sort, and filter your tasks.',
+            breadcrumb: 'Tasks'
+        }
     },
     {
         path: 'tasks/:id',
-        component:TasksDetailComponent
+        component:TasksDetailComponent,
+        data: { title: 'Task Details', description: 'View details for the selected task.', breadcrumb: 'Task Details' }
     },
     {
         path: 'users',
-        component: UsersComponent
-    },
-    {
-        path: 'users',
-        component: UsersComponent
+        component: UsersComponent,
+        data: { title: 'Users', description: 'Browse users.', breadcrumb: 'Users' }
     },
     {
         path: "**",
-        component:NotFoundComponent
+        component:NotFoundComponent,
+        data: { title: 'Page Not Found', description: 'The requested page could not be found.', breadcrumb: 'Not Found' }
     }
 
 
