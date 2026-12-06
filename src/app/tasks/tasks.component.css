@@ -38,6 +38,18 @@ h2 {
   padding-right: 0.75rem;
 }
 
+.task-filter .reset-button {
+  flex: 0 0 auto;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #374151;
+  padding: 0.55rem 0.75rem;
+}
+
+.task-filter .reset-button:hover {
+  background: #f3f4f6;
+}
+
 .task-filter select:focus-visible,
 .task-filter input:focus-visible {
   outline: 3px solid #93c5fd;

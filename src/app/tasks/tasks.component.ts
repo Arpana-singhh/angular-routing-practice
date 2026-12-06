@@ -108,6 +108,14 @@ export class TasksComponent {
     });
   }
 
+  resetFilters(): void {
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { status: null, search: null, sort: null, page: null },
+      queryParamsHandling: 'merge'
+    });
+  }
+
   private isTaskStatusFilter(status: string | null): status is TaskStatusFilter {
     return status === 'All' || status === 'Pending' || status === 'Completed';
   }
