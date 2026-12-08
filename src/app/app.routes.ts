@@ -11,6 +11,8 @@ import { ProjectDetailComponent } from './users/project-detail.component';
 import { UserOverviewComponent } from './users/user-overview.component';
 import { UserPostsComponent } from './users/user-posts.component';
 import { UserSettingsComponent } from './users/user-settings.component';
+import { authGuard } from './auth.guard';
+import { LoginComponent } from './login/login.component';
 
 export const routes: Routes = [
     {
@@ -32,6 +34,11 @@ export const routes: Routes = [
         path: 'profile',
         redirectTo: 'users/10',
         pathMatch: 'full'
+    },
+    {
+        path: 'login',
+        component: LoginComponent,
+        data: { title: 'Log in', description: 'Log in to access protected pages.', breadcrumb: 'Log in' }
     },
     {
         path: 'home',
@@ -65,6 +72,8 @@ export const routes: Routes = [
     {
         path: 'users/:userId',
         component: UserRouteComponent,
+        canActivate: [authGuard],
+        canActivateChild: [authGuard],
         data: { title: 'User Profile', description: 'Manage and explore this user profile.', breadcrumb: 'User Profile' },
         children: [
             {
