@@ -1,0 +1,16 @@
+<main class="user-projects-page">
+  @if (user) {
+    <h2>{{ user.name }}'s Projects</h2>
+    <section class="project-list" aria-label="Projects">
+      @for (project of user.projects; track project.id) {
+        <article class="project-card">
+          <h3>{{ project.title }}</h3>
+          <p>{{ project.description }}</p>
+          <a [routerLink]="['/users', user.id, 'projects', project.id]">View project</a>
+        </article>
+      }
+    </section>
+  } @else {
+    <p class="not-found">User not found.</p>
+  }
+</main>

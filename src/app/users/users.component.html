@@ -1,1 +1,11 @@
-<p>users works!</p>
+<main class="users-page">
+  <section class="user-list" aria-label="Users">
+    @for (user of users; track user.id) {
+      <article class="user-card">
+        <h2>{{ user.name }}</h2>
+        <p>{{ user.projects.length }} projects</p>
+        <a [routerLink]="['/users', user.id]">View projects</a>
+      </article>
+    }
+  </section>
+</main>

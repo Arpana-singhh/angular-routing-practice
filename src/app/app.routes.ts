@@ -5,6 +5,9 @@ import { TasksComponent } from './tasks/tasks.component';
 import { UsersComponent } from './users/users.component';
 import { NotFoundComponent } from './not-found/not-found.component';
 import { TasksDetailComponent } from './tasks-detail/tasks-detail.component';
+import { UserRouteComponent } from './users/user-route.component';
+import { UserProjectsComponent } from './users/user-projects.component';
+import { ProjectDetailComponent } from './users/project-detail.component';
 
 export const routes: Routes = [
     {
@@ -40,6 +43,23 @@ export const routes: Routes = [
         path: 'users',
         component: UsersComponent,
         data: { title: 'Users', description: 'Browse users.', breadcrumb: 'Users' }
+    },
+    {
+        path: 'users/:userId',
+        component: UserRouteComponent,
+        children: [
+            {
+                path: '',
+                pathMatch: 'full',
+                component: UserProjectsComponent,
+                data: { title: 'User Projects', description: 'Browse projects for this user.', breadcrumb: 'Users / Projects' }
+            },
+            {
+                path: 'projects/:projectId',
+                component: ProjectDetailComponent,
+                data: { title: 'Project Details', description: 'View the selected project and its owner.', breadcrumb: 'Users / Projects / Details' }
+            }
+        ]
     },
     {
         path: "**",

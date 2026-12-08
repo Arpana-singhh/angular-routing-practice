@@ -1,0 +1,13 @@
+<main class="project-detail-page">
+  @if (user && project) {
+    <article class="project-detail-card">
+      <p class="owner">Project by {{ user.name }}</p>
+      <h2>{{ project.title }}</h2>
+      <p>{{ project.description }}</p>
+      <p class="route-params">User ID: {{ userId }} · Project ID: {{ projectId }}</p>
+      <a [routerLink]="['/users', userId]">Back to {{ user.name }}'s projects</a>
+    </article>
+  } @else {
+    <p class="not-found">User or project not found.</p>
+  }
+</main>
