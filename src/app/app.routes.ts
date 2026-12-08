@@ -19,6 +19,21 @@ export const routes: Routes = [
         pathMatch: 'full'
     },
     {
+        path: 'dashboard',
+        redirectTo: 'home',
+        pathMatch: 'full'
+    },
+    {
+        path: 'tasks-list',
+        redirectTo: 'tasks',
+        pathMatch: 'full'
+    },
+    {
+        path: 'profile',
+        redirectTo: 'users/10',
+        pathMatch: 'full'
+    },
+    {
         path: 'home',
         component: HomeComponent,
         data: { title: 'Home', description: 'Welcome to the task routing practice app.', breadcrumb: 'Home' }
