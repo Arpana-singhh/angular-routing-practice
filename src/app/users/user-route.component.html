@@ -1,0 +1,22 @@
+<main class="user-dashboard">
+  @if (user) {
+    <header class="profile-header">
+      <div class="avatar" aria-hidden="true">{{ user.name.charAt(0) }}</div>
+      <div>
+        <p class="profile-label">User profile</p>
+        <h2>{{ user.name }}</h2>
+        <p class="user-id">User ID: {{ user.id }}</p>
+      </div>
+    </header>
+
+    <nav class="profile-tabs" aria-label="User profile sections">
+      <a [routerLink]="['overview']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Overview</a>
+      <a [routerLink]="['posts']" routerLinkActive="active">Posts</a>
+      <a [routerLink]="['projects']" routerLinkActive="active">Projects</a>
+      <a [routerLink]="['settings']" routerLinkActive="active">Settings</a>
+    </nav>
+    <router-outlet />
+  } @else {
+    <p class="not-found">User not found.</p>
+  }
+</main>

@@ -8,6 +8,9 @@ import { TasksDetailComponent } from './tasks-detail/tasks-detail.component';
 import { UserRouteComponent } from './users/user-route.component';
 import { UserProjectsComponent } from './users/user-projects.component';
 import { ProjectDetailComponent } from './users/project-detail.component';
+import { UserOverviewComponent } from './users/user-overview.component';
+import { UserPostsComponent } from './users/user-posts.component';
+import { UserSettingsComponent } from './users/user-settings.component';
 
 export const routes: Routes = [
     {
@@ -47,17 +50,37 @@ export const routes: Routes = [
     {
         path: 'users/:userId',
         component: UserRouteComponent,
+        data: { title: 'User Profile', description: 'Manage and explore this user profile.', breadcrumb: 'User Profile' },
         children: [
             {
                 path: '',
                 pathMatch: 'full',
-                component: UserProjectsComponent,
-                data: { title: 'User Projects', description: 'Browse projects for this user.', breadcrumb: 'Users / Projects' }
+                redirectTo: 'overview'
+            },
+            {
+                path: 'overview',
+                component: UserOverviewComponent,
+                data: { title: 'User Overview', description: 'Overview of this user profile.', breadcrumb: 'Users / Overview' }
+            },
+            {
+                path: 'posts',
+                component: UserPostsComponent,
+                data: { title: 'User Posts', description: 'Posts created by this user.', breadcrumb: 'Users / Posts' }
             },
             {
                 path: 'projects/:projectId',
                 component: ProjectDetailComponent,
                 data: { title: 'Project Details', description: 'View the selected project and its owner.', breadcrumb: 'Users / Projects / Details' }
+            },
+            {
+                path: 'projects',
+                component: UserProjectsComponent,
+                data: { title: 'User Projects', description: 'Browse projects for this user.', breadcrumb: 'Users / Projects' }
+            },
+            {
+                path: 'settings',
+                component: UserSettingsComponent,
+                data: { title: 'User Settings', description: 'Settings for this user profile.', breadcrumb: 'Users / Settings' }
             }
         ]
     },
